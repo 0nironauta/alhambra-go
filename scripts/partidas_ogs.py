@@ -1,6 +1,8 @@
 """Dibuja el calendario de partidas de OGS, al estilo de las contribuciones de GitHub.
 
-Genera perfil/partidas.svg (un año) y perfil/partidas-movil.svg (medio año).
+Genera perfil/partidas.svg (un año) y perfil/partidas-movil.svg (medio año) para el
+perfil de 0nironauta, y perfil/partidas-NUMERO.svg, con fondo propio, para cada INVITADOS.
+Para sumar a alguien, añade su número de jugador de OGS a INVITADOS.
 Uso: python scripts/partidas_ogs.py [--datos dias.json] [--hoy AAAA-MM-DD]
 """
 import argparse
@@ -13,6 +15,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 JUGADOR = 189523
+INVITADOS = {645408: "delightfulagony"}
 ZONA = ZoneInfo("Europe/Madrid")
 SALIDA = Path(__file__).resolve().parent.parent / "perfil"
 API = "https://online-go.com/api/v1/players/{}/games/?ordering=-ended&page_size=100&page={}"
@@ -36,11 +39,11 @@ def leer(url):
             time.sleep(10 * (intento + 1))
 
 
-def descargar(desde):
+def descargar(jugador, desde):
     """Partidas terminadas por día (hora de Madrid), sin contar las anuladas."""
     dias, pagina = Counter(), 1
     while True:
-        datos = leer(API.format(JUGADOR, pagina))
+        datos = leer(API.format(jugador, pagina))
         for p in datos["results"]:
             if not p["ended"]:
                 continue  # en curso
@@ -59,7 +62,7 @@ def plural(n, uno, varios):
     return f"{n} {uno if n == 1 else varios}"
 
 
-def dibujar(dias, inicio, hoy, periodo):
+def dibujar(dias, inicio, hoy, periodo, fondo=False):
     lunes = inicio - timedelta(days=inicio.weekday())
     semanas = (hoy - lunes).days // 7 + 1
     ancho = IZQ + semanas * PASO
@@ -86,7 +89,11 @@ def dibujar(dias, inicio, hoy, periodo):
         f'<rect x="{lx + k * PASO}" y="{ly}" width="{LADO}" height="{LADO}" rx="1.5" fill="{c}"/>'
         for k, c in enumerate(COLORES)) + f'<text x="{lx + 5 * PASO + 3}" y="{ly + 9}">más</text>'
     titulo = f'{plural(total, "partida", "partidas")} {periodo}'
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {ancho} {alto}" width="{ancho}" height="{alto}" role="img" aria-label="{titulo}">
+    m = 16 if fondo else 0
+    w, h = ancho + 2 * m, alto + 2 * m
+    caja = (f'<rect x="{0.5 - m}" y="{0.5 - m}" width="{w - 1}" height="{h - 1}" fill="#090c18" stroke="#1f3a4f"/>'
+            if fondo else "")
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="{-m} {-m} {w} {h}" width="{w}" height="{h}" role="img" aria-label="{titulo}">{caja}
 <g font-family="'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#98a2cc">
 <text x="0" y="14" font-size="15" font-weight="600" fill="#fff">{titulo}</text>
 {"".join(meses)}{semana}
@@ -105,9 +112,14 @@ def main():
     a = ap.parse_args()
     ano = a.hoy - timedelta(days=364)
     medio = a.hoy - timedelta(days=181)
-    dias = json.loads(Path(a.datos).read_text()) if a.datos else descargar(ano)
+    dias = json.loads(Path(a.datos).read_text()) if a.datos else descargar(JUGADOR, ano)
     (SALIDA / "partidas.svg").write_text(dibujar(dias, ano, a.hoy, "en el último año"), encoding="utf-8")
     (SALIDA / "partidas-movil.svg").write_text(dibujar(dias, medio, a.hoy, "en seis meses"), encoding="utf-8")
+    if a.datos:
+        return
+    for numero in INVITADOS:
+        svg = dibujar(descargar(numero, ano), ano, a.hoy, "en el último año", fondo=True)
+        (SALIDA / f"partidas-{numero}.svg").write_text(svg, encoding="utf-8")
 
 
 if __name__ == "__main__":
