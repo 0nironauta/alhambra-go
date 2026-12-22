@@ -300,6 +300,19 @@ html, body, #main-content, #default-variant-container {
 .on-value { display: block; color: #fff; font: 600 1.05rem var(--on-head); letter-spacing: .03em; }
 
 .on-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin: 0 0 1.25rem; }
+/* Calendario de partidas: lo redibuja cada 6 h .github/workflows/partidas-ogs.yml.
+   Va por CSS para no tener que volver a pegar el «Acerca de» en OGS. */
+.on-actions::before {
+  content: '';
+  box-sizing: border-box;
+  flex: 0 0 100%;
+  aspect-ratio: 3.69;
+  margin-bottom: .5rem;
+  padding: .9rem;
+  border: 1px solid var(--on-line);
+  background: url('https://raw.githubusercontent.com/0nironauta/alhambra-go/main/perfil/partidas.svg') center / contain no-repeat content-box, rgba(5, 6, 13, .55) border-box;
+}
+
 .User .on-btn {
   display: inline-block;
   padding: .65rem 1.3rem !important;
@@ -327,4 +340,8 @@ html, body, #main-content, #default-variant-container {
 @media (max-width: 700px) {
   .User.container::before { font-size: .6rem; letter-spacing: .12em; }
   #main-content::before { display: none; }
+  .on-actions::before {
+    aspect-ratio: 2.05;
+    background-image: url('https://raw.githubusercontent.com/0nironauta/alhambra-go/main/perfil/partidas-movil.svg'), none;
+  }
 }
