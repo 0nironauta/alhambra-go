@@ -1,11 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 381 167" width="381" height="167" role="img" aria-label="52 partidas en seis meses">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 381 167" width="381" height="167" role="img" aria-label="50 partidas en seis meses">
 <g font-family="'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#98a2cc">
-<text x="0" y="14" font-size="15" font-weight="600" fill="#fff">52 partidas en seis meses</text>
+<text x="0" y="14" font-size="15" font-weight="600" fill="#fff">50 partidas en seis meses</text>
 <text x="43" y="42">jul</text><text x="95" y="42">ago</text><text x="160" y="42">sep</text><text x="212" y="42">oct</text><text x="264" y="42">nov</text><text x="329" y="42">dic</text><text x="0" y="59">lun</text><text x="0" y="85">mié</text><text x="0" y="111">vie</text>
-<text x="30" y="160">40 días activos</text>
+<text x="30" y="160">39 días activos</text>
 <text x="279" y="160" text-anchor="end">menos</text><rect x="285" y="151" width="10" height="10" rx="1.5" fill="#141a38"/><rect x="298" y="151" width="10" height="10" rx="1.5" fill="#1b5a78"/><rect x="311" y="151" width="10" height="10" rx="1.5" fill="#2496b5"/><rect x="324" y="151" width="10" height="10" rx="1.5" fill="#5eeaff"/><rect x="337" y="151" width="10" height="10" rx="1.5" fill="#e6fcff"/><text x="353" y="160">más</text>
 </g>
-<rect x="30" y="76" width="10" height="10" rx="1.5" fill="#2496b5"/>
 <rect x="30" y="89" width="10" height="10" rx="1.5" fill="#e6fcff"/>
 <rect x="30" y="102" width="10" height="10" rx="1.5" fill="#141a38"/>
 <rect x="30" y="115" width="10" height="10" rx="1.5" fill="#141a38"/>
@@ -187,4 +186,5 @@
 <rect x="355" y="128" width="10" height="10" rx="1.5" fill="#141a38"/>
 <rect x="368" y="50" width="10" height="10" rx="1.5" fill="#141a38"/>
 <rect x="368" y="63" width="10" height="10" rx="1.5" fill="#141a38"/>
+<rect x="368" y="76" width="10" height="10" rx="1.5" fill="#141a38"/>
 </svg>
