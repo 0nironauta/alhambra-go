@@ -5,7 +5,6 @@
 <text x="30" y="160">98 días activos</text>
 <text x="617" y="160" text-anchor="end">menos</text><rect x="623" y="151" width="10" height="10" rx="1.5" fill="#141a38"/><rect x="636" y="151" width="10" height="10" rx="1.5" fill="#1b5a78"/><rect x="649" y="151" width="10" height="10" rx="1.5" fill="#2496b5"/><rect x="662" y="151" width="10" height="10" rx="1.5" fill="#5eeaff"/><rect x="675" y="151" width="10" height="10" rx="1.5" fill="#e6fcff"/><text x="691" y="160">más</text>
 </g>
-<rect x="30" y="89" width="10" height="10" rx="1.5" fill="#141a38"/>
 <rect x="30" y="102" width="10" height="10" rx="1.5" fill="#141a38"/>
 <rect x="30" y="115" width="10" height="10" rx="1.5" fill="#141a38"/>
 <rect x="30" y="128" width="10" height="10" rx="1.5" fill="#2496b5"/>
@@ -370,4 +369,5 @@
 <rect x="706" y="63" width="10" height="10" rx="1.5" fill="#141a38"/>
 <rect x="706" y="76" width="10" height="10" rx="1.5" fill="#141a38"/>
 <rect x="706" y="89" width="10" height="10" rx="1.5" fill="#141a38"/>
+<rect x="706" y="102" width="10" height="10" rx="1.5" fill="#141a38"/>
 </svg>
