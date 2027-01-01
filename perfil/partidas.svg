@@ -1,11 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 719 167" width="719" height="167" role="img" aria-label="143 partidas en el último año">
 <g font-family="'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#98a2cc">
 <text x="0" y="14" font-size="15" font-weight="600" fill="#fff">143 partidas en el último año</text>
-<text x="30" y="42">ene</text><text x="82" y="42">feb</text><text x="134" y="42">mar</text><text x="199" y="42">abr</text><text x="251" y="42">may</text><text x="316" y="42">jun</text><text x="368" y="42">jul</text><text x="420" y="42">ago</text><text x="485" y="42">sep</text><text x="537" y="42">oct</text><text x="589" y="42">nov</text><text x="654" y="42">dic</text><text x="0" y="59">lun</text><text x="0" y="85">mié</text><text x="0" y="111">vie</text>
+<text x="82" y="42">feb</text><text x="134" y="42">mar</text><text x="199" y="42">abr</text><text x="251" y="42">may</text><text x="316" y="42">jun</text><text x="368" y="42">jul</text><text x="420" y="42">ago</text><text x="485" y="42">sep</text><text x="537" y="42">oct</text><text x="589" y="42">nov</text><text x="654" y="42">dic</text><text x="0" y="59">lun</text><text x="0" y="85">mié</text><text x="0" y="111">vie</text>
 <text x="30" y="160">96 días activos</text>
 <text x="617" y="160" text-anchor="end">menos</text><rect x="623" y="151" width="10" height="10" rx="1.5" fill="#141a38"/><rect x="636" y="151" width="10" height="10" rx="1.5" fill="#1b5a78"/><rect x="649" y="151" width="10" height="10" rx="1.5" fill="#2496b5"/><rect x="662" y="151" width="10" height="10" rx="1.5" fill="#5eeaff"/><rect x="675" y="151" width="10" height="10" rx="1.5" fill="#e6fcff"/><text x="691" y="160">más</text>
 </g>
-<rect x="30" y="89" width="10" height="10" rx="1.5" fill="#141a38"/>
 <rect x="30" y="102" width="10" height="10" rx="1.5" fill="#5eeaff"/>
 <rect x="30" y="115" width="10" height="10" rx="1.5" fill="#2496b5"/>
 <rect x="30" y="128" width="10" height="10" rx="1.5" fill="#e6fcff"/>
@@ -370,4 +369,5 @@
 <rect x="706" y="63" width="10" height="10" rx="1.5" fill="#141a38"/>
 <rect x="706" y="76" width="10" height="10" rx="1.5" fill="#141a38"/>
 <rect x="706" y="89" width="10" height="10" rx="1.5" fill="#141a38"/>
+<rect x="706" y="102" width="10" height="10" rx="1.5" fill="#141a38"/>
 </svg>
